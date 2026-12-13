@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana Token Radar — crypto, explained simply</title>
+<meta name="description" content="See which Solana tokens are moving, what the numbers actually mean, and what is in any wallet — in plain English. Market data by CoinGecko.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%2314F195' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%239945FF' stroke-width='2'/%3E%3Ccircle cx='22' cy='10' r='3' fill='%2314F195'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="glow glow-a"></div><div class="glow glow-b"></div>
+
+<header class="topbar">
+  <a class="brand" href="/">
+    <span class="radar-logo" aria-hidden="true"><span class="sweep"></span><i class="blip b1"></i><i class="blip b2"></i></span>
+    <span>Solana<em>Token Radar</em></span>
+  </a>
+  <nav>
+    <button class="nav-btn active" data-view="radar">Radar</button>
+    <button class="nav-btn" data-view="learn">Learn in 2 minutes</button>
+    <button class="nav-btn" data-view="wallet">My wallet</button>
+  </nav>
+  <div class="live-pill" id="modePill"><span class="dot"></span><span id="modeText">connecting…</span></div>
+</header>
+
+<main>
+  <div id="demoBanner" class="demo-banner" hidden>
+    <strong>Demo data.</strong> You are seeing realistic sample numbers so the app works with zero setup.
+    Add a CoinGecko API key on the server and every number becomes live.
+  </div>
+
+  <!-- ============ RADAR ============ -->
+  <section id="view-radar">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">For people who are new to crypto</p>
+        <h1>Which Solana tokens are moving —<br><span class="grad">and what does it actually mean?</span></h1>
+        <p class="sub">No jargon, no hype, no “buy now”. Just live market data from CoinGecko, translated into plain English, with an honest risk label on every token.</p>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <div class="radar-dial" aria-hidden="true">
+        <div class="dial-sweep"></div>
+        <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+        <span class="cross h"></span><span class="cross v"></span>
+        <div id="dialBlips"></div>
+        <p class="dial-caption">Top movers, plotted by 24h change</p>
+      </div>
+    </div>
+
+    <div class="trending-wrap">
+      <h2><span class="flame">◉</span> What people are searching for right now</h2>
+      <p class="hint">Trending searches on CoinGecko. Attention is not the same as quality — meme coins trend the most.</p>
+      <div class="trend-row" id="trendRow"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+
+    <div class="controls">
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search a token — try “bonk”, “jupiter”, “sol”…" autocomplete="off">
+      </label>
+      <div class="chips" id="filterChips">
+        <button class="chip active" data-filter="all">All tokens</button>
+        <button class="chip" data-filter="rising">Rising today</button>
+        <button class="chip" data-filter="falling">Falling today</button>
+        <button class="chip" data-filter="calmer">Calmer picks</button>
+        <button class="chip" data-filter="wild">Wild rides</button>
+      </div>
+      <label class="sort">Sort
+        <select id="sort">
+          <option value="mcap">Biggest first</option>
+          <option value="gainers">Biggest risers (24h)</option>
+          <option value="losers">Biggest fallers (24h)</option>
+          <option value="volume">Most traded</option>
+          <option value="week">Best week (7d)</option>
+        </select>
+      </label>
+    </div>
+
+    <p class="updated" id="updated"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <h3>Nothing on the radar for that search</h3>
+      <p>Try a shorter name, or clear the filter above.</p>
+    </div>
+    <p class="attribution">Market data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>. Prices can change in seconds — this page is education, not financial advice.</p>
+  </section>
+
+  <!-- ============ LEARN ============ -->
+  <section id="view-learn" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Learn in 2 minutes</p>
+      <h1>Every number on this site, <span class="grad">explained like a friend would</span></h1>
+    </div>
+    <div class="learn-grid" id="learnGrid"></div>
+    <div class="golden">
+      <h2>Three rules that protect beginners</h2>
+      <ol>
+        <li><strong>Never invest money you need.</strong> A token can lose half its value in a day — meme coins do it regularly.</li>
+        <li><strong>Green does not mean “safe”.</strong> A price that just jumped 30% is often the riskiest moment to buy, not the best.</li>
+        <li><strong>Your keys, your coins.</strong> Never type your wallet’s secret phrase into any website. This app will never ask for it — it only ever <em>reads</em> public balances.</li>
+      </ol>
+    </div>
+    <p class="attribution">Market data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>.</p>
+  </section>
+
+  <!-- ============ WALLET ============ -->
+  <section id="view-wallet" hidden>
+    <div class="page-head">
+      <p class="eyebrow">Read-only · Solana mainnet</p>
+      <h1>See what’s inside <span class="grad">any Solana wallet</span></h1>
+      <p class="sub">Connect Phantom or Solflare, or just paste any public address. This page can only <strong>look</strong> — it never asks you to sign anything and cannot move funds.</p>
+    </div>
+    <div class="wallet-box">
+      <button id="connectBtn" class="primary">Connect wallet</button>
+      <span class="or">or</span>
+      <form id="walletForm">
+        <input id="walletInput" placeholder="Paste a Solana address…" spellcheck="false" autocomplete="off">
+        <button class="primary ghost" type="submit">Look inside</button>
+      </form>
+    </div>
+    <p class="hint center">No wallet yet? Try a busy public address to see how it works:
+      <button class="linklike" id="demoAddr">use an example address</button></p>
+    <div id="walletResult"></div>
+    <p class="attribution">Balances read live from Solana mainnet via public RPC · Market data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <span>Solana Token Radar — built for the Long Tail hackathon (CoinGecko × Superteam)</span>
+  <span>Data by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a> · Not financial advice</span>
+</footer>
+
+<!-- token detail -->
+<div class="overlay" id="overlay" hidden>
+  <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="close" id="sheetClose" aria-label="Close">×</button>
+    <div id="sheetBody"></div>
+  </article>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
