@@ -1,0 +1,1 @@
+{"dependencies":{},"description":"Beginner-friendly Solana token radar powered by CoinGecko data, with a read-only wallet view.","engines":{"node":">=18"},"name":"solana-token-radar","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}
