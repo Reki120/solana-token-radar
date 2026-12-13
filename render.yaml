@@ -1,0 +1,18 @@
+# Render Blueprint — Solana Token Radar (Long Tail hackathon)
+# Free web service, no credit card. Sleeps after ~15 min idle; first
+# request after sleep takes ~30-60s to wake (note this for judges).
+# The CoinGecko key is entered in Render's dashboard as a secret env var;
+# it is never committed to the repo.
+services:
+  - type: web
+    name: solana-token-radar
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/status
+    envVars:
+      - key: COINGECKO_API_KEY
+        sync: false
+      - key: NODE_VERSION
+        value: "20"
